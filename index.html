@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese-English Flashcard App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme">
+    <!-- Header Section -->
+    <header>
+        <h1>Chinese-English Flashcards</h1>
+        <p class="subtitle">Learn Chinese vocabulary with interactive flashcards</p>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Card Area Section -->
+        <section class="card-area" id="cardArea">
+            <div class="flashcard-container" id="flashcardContainer">
+                <!-- Cards will be dynamically generated here -->
+            </div>
+            <div class="card-navigation" id="cardNavigation" style="display: none;">
+                <button class="nav-btn" id="prevCard">← Previous</button>
+                <span class="card-counter" id="cardCounter">1 / 1</span>
+                <button class="nav-btn" id="nextCard">Next →</button>
+            </div>
+        </section>
+
+        <!-- Add Card Form Section -->
+        <section class="add-card-section" id="addCardSection">
+            <div class="form-container glassmorphism">
+                <h2>Add New Card</h2>
+                <form id="addCardForm">
+                    <div class="form-group">
+                        <label for="cardCategory">Category:</label>
+                        <select id="cardCategory" required>
+                            <option value="greetings">Greetings</option>
+                            <option value="food">Food Items</option>
+                            <option value="basics">Basic Words</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="chineseText">Chinese:</label>
+                        <input type="text" id="chineseText" placeholder="你好" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="englishText">English:</label>
+                        <input type="text" id="englishText" placeholder="Hello" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardColor">Card Color:</label>
+                        <input type="color" id="cardColor" value="#667eea">
+                    </div>
+                    <div class="form-group">
+                        <label for="audioFile">Audio File (optional):</label>
+                        <input type="file" id="audioFile" accept="audio/*">
+                    </div>
+                    <button type="submit" class="submit-btn">Add Card</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls">
+            <div class="controls-container">
+                <button class="control-btn" id="flipBtn">Flip</button>
+                <button class="control-btn" id="addCardBtn">Add Card</button>
+                <button class="control-btn" id="editCardBtn" style="display: none;">Edit Card</button>
+                <button class="control-btn" id="deleteCardBtn" style="display: none;">Delete Card</button>
+                <button class="control-btn" id="showAllBtn">Show All Cards</button>
+            </div>
+            <div class="global-controls" style="margin-top: 15px;">
+                <label for="globalColor">Global Theme Color:</label>
+                <input type="color" id="globalColor" value="#667eea">
+                <button class="control-btn" id="applyGlobalColor">Apply to All</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

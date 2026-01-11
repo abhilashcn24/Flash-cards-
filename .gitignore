@@ -1,0 +1,54 @@
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# Audio files (optional - uncomment if you don't want to track audio files)
+# audio/*.mp3
+# audio/*.wav
+# audio/*.ogg
+
+# Build files (if any)
+dist/
+build/
+*.min.js
+*.min.css
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Node modules (if using npm/node in future)
+node_modules/
+
+# Package files
+package-lock.json
+yarn.lock
