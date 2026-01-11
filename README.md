@@ -300,6 +300,53 @@ Built following the specification in `specification.md`.
 
 ---
 
+## 🧪 Testing
+
+This project includes comprehensive E2E (End-to-End) tests using Playwright, covering all 9 phases of development.
+
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in UI mode (interactive)
+npm run test:ui
+
+# Run tests with browser visible
+npm run test:headed
+
+# Run specific test file
+npx playwright test tests/01-phase1-basic-structure.spec.js
+
+# View test report
+npm run test:report
+```
+
+### Test Coverage
+
+- **Phase 1**: Basic structure and layout (7 tests) ✅
+- **Phase 2**: Card interaction and animation (5 tests)
+- **Phase 3**: UI and theme system (6 tests)
+- **Phase 4**: Data persistence (5 tests)
+- **Phase 5**: Card management (7 tests)
+- **Phase 6**: Color customization (6 tests)
+- **Phase 7**: Audio support (6 tests)
+- **Phase 8**: Categories (6 tests)
+- **Phase 9**: Final polish (10 tests)
+
+**Total: ~57 E2E tests**
+
+See `tests/README.md` for detailed test documentation and `TEST_SUMMARY.md` for test results.
+
+### Prerequisites for Testing
+
+1. Node.js installed
+2. Playwright browsers: `npx playwright install`
+3. Tests automatically start a local server on port 8000
+
+---
+
 ## 📞 Support
 
 For issues, questions, or contributions:
