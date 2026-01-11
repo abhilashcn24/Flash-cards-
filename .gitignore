@@ -12,6 +12,9 @@ desktop.ini
 .project
 .classpath
 .settings/
+.cursor/
+**/.cursor/mcp.json
+mcp.json
 
 # Logs
 *.log
