@@ -109,6 +109,10 @@ function flipCard() {
         flashcard.classList.add('flipping');
         isFlipped = !isFlipped;
         
+        // Console message for card flip
+        const card = cards[currentCardIndex];
+        console.log(`🔄 Card flipped: [${card.chinese}] - [${card.english}] (${isFlipped ? 'Showing English' : 'Showing Chinese'})`);
+        
         if (isFlipped) {
             flashcard.classList.add('flipped');
         } else {
@@ -132,6 +136,7 @@ function renderCurrentCard() {
     }
     
     const card = cards[currentCardIndex];
+    const pinyinText = pinyinPro.pinyin(card.chinese, { toneType: 'num' });
     const frontColor = card.color || '#667eea';
     
     container.innerHTML = `
@@ -139,8 +144,8 @@ function renderCurrentCard() {
             <div class="card-front" style="background: ${hexToRgba(frontColor, 0.25)};">
                 <span class="card-category">${categoryLabels[card.category] || card.category}</span>
                 <div class="card-content">
-                    <span class="language-label">Chinese</span>
-                    <h2 class="chinese-text">${card.chinese}</h2>
+                    <span class="language-label">Pinyin</span>
+                    <h2 class="chinese-text">${pinyinText}</h2>
                 </div>
                 ${card.audio ? '<button class="audio-button" onclick="playAudio(\'' + card.audio + '\')">🔊</button>' : ''}
             </div>
@@ -268,6 +273,9 @@ function handleAddCard(e) {
     cards.push(newCard);
     saveCards();
     
+    // Console message for card addition
+    console.log(`➕ Card added: [${chinese}] - [${english}] (Category: ${categoryLabels[category]}, Total cards: ${cards.length})`);
+    
     // Reset form
     document.getElementById('addCardForm').reset();
     document.getElementById('cardColor').value = '#667eea';
@@ -326,8 +334,12 @@ function deleteCurrentCard() {
     if (cards.length === 0) return;
     
     if (confirm('Are you sure you want to delete this card?')) {
+        const deletedCard = cards[currentCardIndex];
         cards.splice(currentCardIndex, 1);
         saveCards();
+        
+        // Console message for card deletion
+        console.log(`🗑️ Card deleted: [${deletedCard.chinese}] - [${deletedCard.english}] (Remaining cards: ${cards.length})`);
         
         if (currentCardIndex >= cards.length) {
             currentCardIndex = Math.max(0, cards.length - 1);
